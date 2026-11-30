@@ -2359,7 +2359,7 @@
   var boardInput = document.getElementById('boardInput');
 
   function openSheet() {
-    boardInput.value = boardText.split('\n').join(' / ').replace(/\s*\/\s*$/, '');
+    boardInput.value = boardText;
     sheet.classList.add('show');
     hideTip();
     setTimeout(function () {
@@ -2371,7 +2371,7 @@
     try { boardInput.blur(); } catch (e) { /* noop */ }
   }
   function saveBoard() {
-    var v = boardInput.value.replace(/\s+/g, ' ').trim();
+    var v = boardInput.value.replace(/[ \t]+/g, ' ').replace(/\n+/g, '\n').trim();
     if (!v) v = '지구숨숨 기획 회의';
     if (v.length > 60) v = v.slice(0, 60);
     boardText = v;
