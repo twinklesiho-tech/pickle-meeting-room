@@ -39,35 +39,36 @@
   /* ---------- 상단 HUD ---------- */
   .hud{
     position:fixed;
-    top:calc(env(safe-area-inset-top, 0px) + 10px);
-    left:50%; transform:translateX(-50%);
-    display:flex; align-items:center; gap:7px;
-    padding:8px 15px;
+    top:calc(env(safe-area-inset-top, 0px) + 8px);
+    left:12px;
+    display:flex; align-items:center; gap:6px;
+    padding:7px 12px;
     border-radius:999px;
-    background:rgba(255,255,255,.74);
+    background:rgba(255,255,255,.76);
     -webkit-backdrop-filter:blur(12px);
     backdrop-filter:blur(12px);
-    box-shadow:0 6px 20px rgba(150,110,80,.16);
-    font-size:12.5px; font-weight:800; letter-spacing:-.2px;
+    box-shadow:0 5px 16px rgba(150,110,80,.15);
+    font-size:11.5px; font-weight:800; letter-spacing:-.2px;
     color:var(--ink); white-space:nowrap;
     pointer-events:none; z-index:5;
     border:1px solid rgba(255,255,255,.7);
   }
-  .hud .dot{ width:6px; height:6px; border-radius:50%; background:#7FD1AE; box-shadow:0 0 0 3px rgba(127,209,174,.22); }
-  .hud .sep{ width:1px; height:11px; background:rgba(107,79,58,.18); }
+  .hud .dot{ width:5.5px; height:5.5px; border-radius:50%; background:#7FD1AE; box-shadow:0 0 0 3px rgba(127,209,174,.22); }
+  .hud .sep{ width:1px; height:10px; background:rgba(107,79,58,.18); }
   .hud .who{ color:var(--ink-soft); font-weight:700; }
 
   /* ---------- 안내 말풍선 ---------- */
   .tip{
     position:fixed;
-    top:calc(env(safe-area-inset-top, 0px) + 52px);
     left:50%; transform:translateX(-50%);
+    bottom:calc(env(safe-area-inset-bottom, 0px) + 92px);
     padding:7px 13px; border-radius:14px;
     background:rgba(255,255,255,.86);
     box-shadow:0 4px 14px rgba(150,110,80,.14);
-    font-size:11.5px; font-weight:700; color:var(--ink-soft);
+    font-size:11px; font-weight:700; color:var(--ink-soft);
     white-space:nowrap; pointer-events:none; z-index:5;
     transition:opacity .6s ease; opacity:1;
+    max-width:92vw; overflow:hidden; text-overflow:ellipsis;
   }
   .tip.hide{ opacity:0; }
 
@@ -319,8 +320,8 @@
 
     world.board.x = 545;
     world.board.w = 412;
-    world.board.h = clamp(world.wallH * 0.92, 330, 420);
-    world.board.y = world.wallH - world.board.h + 30;
+    world.board.h = clamp(world.wallH * 0.80, 236, 392);
+    world.board.y = Math.max(10, world.wallH - world.board.h - 8);
 
     // 책상 결(나뭇결) 무늬를 한 번만 만들어 둔다
     floorSeams = [];
@@ -1075,50 +1076,53 @@
     ctx.clip();
 
     var innerW = w - 24;
-    var padX = 22;
-    setFont(33, 800);
-    var lines = wrapText(boardText, innerW - padX * 2, true);
-    if (lines.length > 4) lines = lines.slice(0, 4);
+    var padX = 26;
+    var fs1 = clamp(h * 0.105, 22, 38);
+    var fs2 = clamp(h * 0.073, 17, 27);
+    setFont(fs1, 900);
+    var lines = wrapText(boardText, innerW - padX * 2);
+    if (lines.length > 3) lines = lines.slice(0, 3);
+
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    var ty = y + 34;
-    for (var i = 0; i < lines.length; i++) {
-      if (i === 0) {
-        setFont(34, 900);
-        ctx.fillStyle = '#4F6E62';
-        ty = y + 30;
-      } else {
-        setFont(25, 700);
-        ctx.fillStyle = i === 1 ? '#B4703A' : '#7E6A58';
-        ty += 46;
-      }
-      ctx.fillText(lines[i], x + padX + 4, ty);
-    }
+    var padTop = h * 0.10;
+    ctx.fillStyle = '#4F6E62';
+    ctx.fillText(lines[0] || '', x + padX, y + padTop);
 
     // 밑줄 장식
-    ctx.strokeStyle = 'rgba(143,216,192,0.85)';
-    ctx.lineWidth = 7;
+    var uw = Math.min(innerW - padX * 2 - 10, ctx.measureText(lines[0] || '').width + 8);
+    ctx.strokeStyle = 'rgba(143,216,192,0.9)';
+    ctx.lineWidth = Math.max(4, fs1 * 0.16);
     ctx.lineCap = 'round';
-    var lw = Math.min(innerW - padX * 2 - 10, 250);
     ctx.beginPath();
-    ctx.moveTo(x + padX + 8, y + 76);
-    ctx.lineTo(x + padX + 8 + lw, y + 76);
+    ctx.moveTo(x + padX + 3, y + padTop + fs1 + 9);
+    ctx.lineTo(x + padX + 3 + uw, y + padTop + fs1 + 9);
     ctx.stroke();
 
+    setFont(fs2, 700);
+    var ty = y + padTop + fs1 + 18;
+    for (var i = 1; i < lines.length; i++) {
+      ctx.fillStyle = i === 1 ? '#B4703A' : '#7E6A58';
+      ctx.fillText(lines[i], x + padX, ty);
+      ty += fs2 * 1.62;
+    }
+
     // 붙임쪽지
-    var nx = x + w - 96, ny = y + h - 118;
-    ctx.save();
-    ctx.translate(nx, ny);
-    ctx.rotate(-0.08);
-    ctx.fillStyle = '#FFF1B8';
-    rr(-32, -30, 66, 60, 5);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(220,190,120,0.5)';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.fillStyle = '#C7A96B';
-    for (var k = 0; k < 3; k++) ctx.fillRect(-22, -14 + k * 12, 42, 3);
-    ctx.restore();
+    if (h > 290) {
+      var nx = x + w - 74, ny = y + h - 96;
+      ctx.save();
+      ctx.translate(nx, ny);
+      ctx.rotate(-0.08);
+      ctx.fillStyle = '#FFF1B8';
+      rr(-32, -30, 66, 60, 5);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(220,190,120,0.5)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#C7A96B';
+      for (var k = 0; k < 3; k++) ctx.fillRect(-22, -14 + k * 12, 42, 3);
+      ctx.restore();
+    }
     ctx.restore();
 
     // 펜 받침대
