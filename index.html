@@ -841,22 +841,38 @@
     ctx.translate(x, y);
     ctx.rotate(rot);
     ctx.scale(s, s);
+
+    // 그림자
     ctx.save();
-    ctx.globalAlpha = 0.11;
+    ctx.globalAlpha = 0.13;
     ctx.fillStyle = '#7A5A44';
-    fillEll(4, 12, 76, 26);
+    fillEll(3, 12, 66, 22);
     ctx.restore();
-    ctx.fillStyle = col;
-    rr(-74, -36, 148, 70, 30);
+
+    // 옆면 + 상판 (동그란 방석)
+    ctx.fillStyle = line;
+    ell(0, 0, 62, 44);
     ctx.fill();
-    ctx.strokeStyle = line;
+    ctx.fillStyle = col;
+    ell(0, -9, 62, 43);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.6)';
     ctx.lineWidth = 3;
     ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    rr(-60, -27, 120, 24, 12);
-    ctx.fill();
+
+    // 가운데 단추와 솔기
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+    ctx.lineWidth = 2;
+    for (var i = 0; i < 4; i++) {
+      var an = i * Math.PI / 2 + 0.4;
+      ctx.beginPath();
+      ctx.moveTo(0, -9);
+      ctx.lineTo(Math.cos(an) * 50, -9 + Math.sin(an) * 34);
+      ctx.stroke();
+    }
     ctx.fillStyle = line;
-    fillEll(0, 4, 5, 5);
+    fillEll(0, -9, 6, 5);
+
     ctx.restore();
   }
 
