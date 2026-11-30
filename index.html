@@ -420,6 +420,7 @@
       hop: 0,
       walkPhase: 0,
       react: 0,
+      hold: 0,
       bubble: null,
       size: def.id === 'kong' ? 0.82 : 1,
       headTop: def.id === 'yona' ? 252 : (def.id === 'kong' ? 182 : 222)
@@ -730,8 +731,9 @@
           }
         }
       } else {
+        if (c.hold > 0) c.hold -= dt;
         c.think -= dt;
-        if (c.think <= 0) decide(c);
+        if (c.think <= 0 && c.hold <= 0) decide(c);
       }
     }
 
@@ -2285,6 +2287,7 @@
     me.chkX = me.x;
     me.chkY = me.y;
     me.stuckT = 0;
+    me.hold = rand(8, 12);
     ripples.push({ x: me.tx, y: me.ty, t: 0 });
 
     if (Math.random() < 0.35) {
