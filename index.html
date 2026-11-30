@@ -184,10 +184,10 @@
   <span class="dot"></span>
   <span id="hudMode">회의 중</span>
   <span class="sep"></span>
-  <span class="who" id="hudWho">내 캐릭터 · 시호</span>
+  <span class="who" id="hudWho">시호</span>
 </header>
 
-<div class="tip" id="tip">빈 곳을 톡 누르면 시호가 걸어가요 · 캐릭터를 눌러 보세요</div>
+<div class="tip" id="tip">빈 곳을 톡 누르면 내 캐릭터가 걸어가요 · 캐릭터를 눌러 보세요</div>
 
 <div class="toast" id="toast"></div>
 
@@ -462,7 +462,7 @@
 
   function updateHud() {
     hudMode.textContent = (mode === 'meeting' ? '회의 중' : '자유 산책 중');
-    hudWho.textContent = '내 캐릭터 · ' + chars[controlled].name;
+    hudWho.textContent = chars[controlled].name;
     btnMeet.classList.toggle('on', mode === 'meeting');
     btnRoam.classList.toggle('on', mode === 'roam');
   }
@@ -1642,9 +1642,6 @@
     else drawChick(c, t, breathe);
 
     ctx.restore();
-
-    // 이름표
-    drawNameTag(c, hop);
   }
 
   function drawPickle(c, t, breathe) {
@@ -1973,7 +1970,7 @@
     fillEll(16, -8, 13, 7);
   }
 
-  function drawNameTag(c, hop) {
+  function drawNameTag(c) {
     if (c.bubble) return;
     setFont(21, 800);
     var tw = ctx.measureText(c.name).width;
@@ -2197,6 +2194,9 @@
     for (var i2 = 0; i2 < list.length; i2++) list[i2].f();
 
     drawParticles();
+
+    // 이름표는 가구에 가려지지 않게 맨 위에 그린다
+    for (var nt = 0; nt < chars.length; nt++) drawNameTag(chars[nt]);
 
     for (var b = 0; b < chars.length; b++) drawBubble(chars[b]);
   }
