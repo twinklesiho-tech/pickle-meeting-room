@@ -277,8 +277,8 @@
   var view = { scale: 1, ox: 0, oy: 0, dpr: 1, vw: 0, vh: 0 };
   var world = {
     H: 1600, wallH: 400,
-    tableCX: 500, tableCY: 1150, tableRX: 340, tableRY: 215,
-    chairRX: 392, chairRY: 258,
+    tableCX: 500, tableCY: 1150, tableRX: 320, tableRY: 200,
+    chairRX: 370, chairRY: 240,
     floorTop: 0, floorBot: 0,
     board: { x: 545, y: 0, w: 412, h: 400 }
   };
@@ -362,22 +362,16 @@
   var LINES = {
     coco: ['좋은 아이디어예요!', '회의 시작!', '지구숨숨 기획 회의 시작해요', '커피 한 잔?', '다음 안건은 요나 이야기예요', '자료 정리 끝났어요!', '오늘 안건 3개 있어요'],
     yona: ['요나 이야기 들려줄까요?', '해양예술 최고🌊', '이 문장 마음에 들어요', '음악 틀어 볼까?', '바다 색으로 팔레트 바꿔 봐요', '저는 요나, 뮤즈예요'],
-    siho: ['오늘도 화이팅!', '해양예술 아이디어 떠올랐어', '이건 꼭 기록해 두자', '우리 팀 최고!', '지구숨숨 프로젝트 좋아요', '여기 예쁘게 꾸며 볼까?'],
-    peng: ['자료 조사 완료!', '이 논문 재밌어요', '출처 확인했어요', '수치 다시 볼게요', '금요일까지 정리할게요'],
-    gom: ['일정 정리해 둘게요', '간식 먹을 사람?', '회의 10분 남았어요', '할 일 정리했어요', '다음 주 일정 확인!'],
-    kong: ['삐약!', '저도 도와드릴게요!', '회의 시작!', '콩이도 회의할래요', '삐약삐약~']
+    siho: ['오늘도 화이팅!', '해양예술 아이디어 떠올랐어', '이건 꼭 기록해 두자', '우리 셋이 최고!', '지구숨숨 프로젝트 좋아요', '여기 예쁘게 꾸며 볼까?']
   };
 
   var DEFS = [
     { id: 'coco', name: '코코', species: 'pickle',  body: '#8FD8C0', ink: '#3F8E76', soft: '#BFE9DA', chair: 0 },
     { id: 'yona', name: '뮤즈(요나)', species: 'rabbit', body: '#FFFDF8', ink: '#A88E9E', soft: '#FFE1E8', chair: 1 },
-    { id: 'siho', name: '시호', species: 'cat',     body: '#F7B267', ink: '#B4703A', soft: '#FFE3C0', chair: 5 },
-    { id: 'peng', name: '펭구', species: 'penguin', body: '#5E6E8C', ink: '#3E4A63', soft: '#D6DEEE', chair: 4 },
-    { id: 'gom',  name: '곰돌', species: 'bear',    body: '#C89A6E', ink: '#8A6642', soft: '#F0DCC3', chair: 2 },
-    { id: 'kong', name: '콩이', species: 'chick',   body: '#FFE06B', ink: '#C79A1E', soft: '#FFF1B8', chair: 3 }
+    { id: 'siho', name: '시호', species: 'cat',     body: '#F7B267', ink: '#B4703A', soft: '#FFE3C0', chair: 2 }
   ];
 
-  var CHAIR_ANGLES = [220, 320, 175, 5, 60, 120]; // 표(table) 중심 기준 각도(도)
+  var CHAIR_ANGLES = [220, 320, 90]; // 표(table) 중심 기준 각도(도)
   var chairs = [];
   for (var a = 0; a < CHAIR_ANGLES.length; a++) {
     var rad = CHAIR_ANGLES[a] * Math.PI / 180;
@@ -422,8 +416,8 @@
       react: 0,
       hold: 0,
       bubble: null,
-      size: def.id === 'kong' ? 0.82 : 1,
-      headTop: def.id === 'yona' ? 252 : (def.id === 'kong' ? 182 : 222)
+      size: 1,
+      headTop: def.id === 'yona' ? 252 : 222
     });
   }
 
@@ -819,7 +813,7 @@
     ctx.save();
     ctx.globalAlpha = 0.9;
     ctx.fillStyle = '#FFE8EF';
-    ell(cx, cy + 6, 470, 300);
+    ell(cx, cy + 6, 432, 282);
     ctx.fill();
     ctx.strokeStyle = '#FFD3E1';
     ctx.lineWidth = 10;
@@ -831,7 +825,7 @@
     ctx.strokeStyle = '#FFC8DA';
     ctx.lineWidth = 4;
     ctx.setLineDash([16, 18]);
-    ell(cx, cy + 6, 432, 268);
+    ell(cx, cy + 6, 398, 252);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.restore();
@@ -1203,14 +1197,14 @@
     ctx.stroke();
 
     // 소품들 (뒤 -> 앞)
-    drawTablePlant(cx + 238, cy - 92, t);
-    drawLaptop(cx - 150, cy - 62, -0.05, 1, t);
-    drawLaptop(cx + 128, cy - 34, 0.09, 0.86, t);
-    drawMug(cx + 8, cy - 128, 1, t);
-    drawMug(cx + 252, cy + 36, 0.86, t + 1.7);
-    drawNotebook(cx - 232, cy + 42);
-    drawPapers(cx - 24, cy + 108, t);
-    drawSnackBowl(cx + 116, cy + 112, t);
+    drawTablePlant(cx + 205, cy - 78, t);
+    drawLaptop(cx - 128, cy - 52, -0.05, 1, t);
+    drawLaptop(cx + 108, cy - 12, 0.09, 0.86, t);
+    drawMug(cx + 4, cy - 118, 1, t);
+    drawMug(cx + 208, cy + 34, 0.86, t + 1.7);
+    drawNotebook(cx - 205, cy + 40);
+    drawPapers(cx - 48, cy + 92, t);
+    drawSnackBowl(cx + 96, cy + 100, t);
   }
 
   function drawLaptop(x, y, rot, s, t) {
@@ -1638,10 +1632,7 @@
 
     if (c.species === 'pickle') drawPickle(c, t, breathe);
     else if (c.species === 'rabbit') drawRabbit(c, t, breathe);
-    else if (c.species === 'cat') drawCat(c, t, breathe);
-    else if (c.species === 'penguin') drawPenguin(c, t, breathe);
-    else if (c.species === 'bear') drawBear(c, t, breathe);
-    else drawChick(c, t, breathe);
+    else drawCat(c, t, breathe);
 
     ctx.restore();
   }
@@ -1851,125 +1842,6 @@
     ctx.fillStyle = '#8E7BCB';
     fillEll(-6, -30, 5, 7);
     ctx.restore();
-  }
-
-  function drawPenguin(c, t, breathe) {
-    // 몸통
-    ctx.fillStyle = bodyGradient(c, -84, 68);
-    ell(0, -84 + breathe, 62, 68);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(46,58,82,0.4)';
-    ctx.lineWidth = 2.6;
-    ctx.stroke();
-
-    // 배
-    ctx.fillStyle = '#FFFDF8';
-    ell(0, -66 + breathe, 40, 50);
-    ctx.fill();
-
-    // 날개
-    ctx.fillStyle = shade(c.body, -18);
-    ell(-52, -72 + breathe, 12, 24, 0.22);
-    ctx.fill();
-    ell(52, -72 + breathe, 12, 24, -0.22);
-    ctx.fill();
-
-    // 부리
-    ctx.fillStyle = '#FFB86B';
-    ctx.beginPath();
-    ctx.moveTo(-11, -84 + breathe);
-    ctx.lineTo(11, -84 + breathe);
-    ctx.lineTo(0, -68 + breathe);
-    ctx.closePath();
-    ctx.fill();
-
-    drawEyes(c, -104 + breathe, 22, c.blinking > 0);
-    drawBlush(42, -92 + breathe);
-
-    // 발
-    ctx.fillStyle = '#FFB86B';
-    fillEll(-20, -8, 17, 9);
-    fillEll(20, -8, 17, 9);
-
-    // 목도리
-    ctx.fillStyle = '#FFB3C1';
-    rr(-34, -132 + breathe, 68, 15, 7);
-    ctx.fill();
-    ctx.fillStyle = '#FF97AA';
-    rr(14, -124 + breathe, 15, 38, 7);
-    ctx.fill();
-  }
-
-  function drawBear(c, t, breathe) {
-    // 귀
-    ctx.fillStyle = shade(c.body, -8);
-    fillEll(-44, -138 + breathe, 23, 22);
-    fillEll(44, -138 + breathe, 23, 22);
-    ctx.fillStyle = '#F2DCC3';
-    fillEll(-44, -138 + breathe, 12, 11);
-    fillEll(44, -138 + breathe, 12, 11);
-
-    // 몸통
-    ctx.fillStyle = bodyGradient(c, -84, 66);
-    ell(0, -84 + breathe, 66, 64);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(138,102,66,0.3)';
-    ctx.lineWidth = 2.6;
-    ctx.stroke();
-
-    // 주둥이
-    ctx.fillStyle = '#F2DCC3';
-    ell(0, -68 + breathe, 31, 24);
-    ctx.fill();
-
-    drawEyes(c, -100 + breathe, 25, c.blinking > 0);
-    drawBlush(46, -80 + breathe);
-    ctx.fillStyle = '#6B4F3A';
-    ell(0, -76 + breathe, 6, 4.6);
-    ctx.fill();
-    drawSmile(-66 + breathe, 10);
-  }
-
-  function drawChick(c, t, breathe) {
-    // 머리 털
-    ctx.strokeStyle = '#F6C93E';
-    ctx.lineWidth = 4;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(-8, -130 + breathe);
-    ctx.quadraticCurveTo(-14, -148 + breathe, -2, -150 + breathe);
-    ctx.moveTo(4, -132 + breathe);
-    ctx.quadraticCurveTo(10, -152 + breathe, 20, -146 + breathe);
-    ctx.stroke();
-
-    // 몸통
-    ctx.fillStyle = bodyGradient(c, -72, 56);
-    ell(0, -72 + breathe, 54, 56);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(199,154,30,0.3)';
-    ctx.lineWidth = 2.4;
-    ctx.stroke();
-
-    // 날개
-    ctx.fillStyle = shade(c.body, -12);
-    ell(-44, -64 + breathe, 11, 19, 0.3);
-    ctx.fill();
-    ell(44, -64 + breathe, 11, 19, -0.3);
-    ctx.fill();
-
-    drawEyes(c, -82 + breathe, 19, c.blinking > 0);
-    drawBlush(34, -66 + breathe);
-    ctx.fillStyle = '#FF9F68';
-    ctx.beginPath();
-    ctx.moveTo(-7, -70 + breathe);
-    ctx.lineTo(7, -70 + breathe);
-    ctx.lineTo(0, -60 + breathe);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = '#FF9F68';
-    fillEll(-16, -8, 13, 7);
-    fillEll(16, -8, 13, 7);
   }
 
   function drawNameTag(c) {
