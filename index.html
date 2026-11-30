@@ -829,6 +829,35 @@
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.restore();
+
+    // 바닥 쿠션 (납작해서 캐릭터가 지나가도 자연스럽다)
+    var propY = world.tableCY + (world.floorBot - world.tableCY) * 0.46;
+    drawCushion(292, propY, 1, '#FFD9C4', '#E9A98B', -0.10);
+    drawCushion(706, propY + 52, 0.9, '#D8E8F4', '#9FC3DD', 0.09);
+  }
+
+  function drawCushion(x, y, s, col, line, rot) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.scale(s, s);
+    ctx.save();
+    ctx.globalAlpha = 0.11;
+    ctx.fillStyle = '#7A5A44';
+    fillEll(4, 12, 76, 26);
+    ctx.restore();
+    ctx.fillStyle = col;
+    rr(-74, -36, 148, 70, 30);
+    ctx.fill();
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    rr(-60, -27, 120, 24, 12);
+    ctx.fill();
+    ctx.fillStyle = line;
+    fillEll(0, 4, 5, 5);
+    ctx.restore();
   }
 
   function drawWall(t) {
