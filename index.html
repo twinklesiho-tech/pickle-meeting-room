@@ -312,10 +312,10 @@
     world.wallH = clamp(H * 0.185, 300, 430);
 
     var top = world.wallH + 130;
-    var bot = H * 0.855;
+    var bot = H - 100 / view.scale;
     world.floorTop = top;
     world.floorBot = bot;
-    world.tableCY = top + (bot - top) * 0.45;
+    world.tableCY = top + (bot - top) * 0.47;
     world.tableCX = 500;
 
     world.board.x = 545;
@@ -1077,8 +1077,8 @@
 
     var innerW = w - 24;
     var padX = 26;
-    var fs1 = clamp(h * 0.105, 22, 38);
-    var fs2 = clamp(h * 0.073, 17, 27);
+    var fs1 = clamp(h * 0.098, 21, 36);
+    var fs2 = clamp(h * 0.070, 16, 26);
     setFont(fs1, 900);
     var lines = wrapText(boardText, innerW - padX * 2);
     if (lines.length > 3) lines = lines.slice(0, 3);
@@ -1100,7 +1100,7 @@
     ctx.stroke();
 
     setFont(fs2, 700);
-    var ty = y + padTop + fs1 + 18;
+    var ty = y + padTop + fs1 + 24;
     for (var i = 1; i < lines.length; i++) {
       ctx.fillStyle = i === 1 ? '#B4703A' : '#7E6A58';
       ctx.fillText(lines[i], x + padX, ty);
@@ -2048,7 +2048,7 @@
     var pop = age < 0.24 ? 0.82 + 0.18 * (age / 0.24) : 1;
 
     setFont(25, 700);
-    var lines = wrapText(b.text, 250);
+    var lines = wrapText(b.text, 236);
     if (lines.length > 3) lines = lines.slice(0, 3);
 
     var maxLine = 0;
@@ -2441,7 +2441,7 @@
     chars[s].state = 'sit';
     chars[s].sitT = rand(14, 30);
   }
-  setTimeout(function () { say(COCO, '피클 회의실 오픈! 오늘 안건은 지구숨숨 기획 회의', 5); }, 900);
+  setTimeout(function () { say(COCO, '피클 회의실 오픈! 🎉', 5); }, 900);
   setTimeout(function () { say(chars[1], '요나 이야기부터 들려줄까요?', 4.4); }, 3600);
 
   requestAnimationFrame(loop);
